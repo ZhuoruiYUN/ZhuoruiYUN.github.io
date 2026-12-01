@@ -1,9 +1,9 @@
 ---
 layout: page
 title: Vision-Guided Robotic Assembly and Optical Alignment
-description: An xArm7 assembles five optical components and uses detector feedback to align a Michelson interferometer in simulation.
-img: assets/img/robot-optics-pick-place.gif
-img_alt: MuJoCo Cartesian pick-and-place baseline with the xArm7 robot
+description: An xArm7 assembles a Michelson interferometer, then two fixed fine alignment tools tune its mirrors using detector feedback in simulation.
+img: assets/img/robot-optics-fixed-fat.jpg
+img_alt: Isaac Sim replay of the assembled Michelson interferometer and its detector feedback
 demo_url: /projects/robot-optics/#assembly-replay
 code_url: https://github.com/AIDROL/robot-arm-control/
 experience_role: Robot-Arm Simulation & Control, AIDROL
@@ -12,55 +12,43 @@ importance: 2
 category: research
 ---
 
-In this AIDROL project, a seven-axis xArm7 builds a Michelson interferometer and adjusts one mirror until the two light beams produce high-contrast interference fringes. The project uses MuJoCo for manipulation experiments and Isaac Sim 5.1 for the assembly and alignment replay below.
+In this AIDROL project, an xArm7 builds a Michelson interferometer from five optical components. After the arm parks, a fixed fine alignment tool (FAT) on each mirror mount adjusts the mirror's yaw and pitch using simulated detector feedback. The project uses MuJoCo for manipulation experiments and Isaac Sim 5.1 for the full assembly and alignment run below.
 
 <h2 id="assembly-replay">Assembly and alignment replay</h2>
 
 <figure>
-  <video class="w-100 rounded" controls playsinline preload="metadata" aria-label="Simulated xArm7 assembly and mirror alignment" poster="{{ '/assets/img/robot-optics-scene.png' | relative_url }}">
-    <source src="{{ '/assets/video/xarm7-michelson.mp4' | relative_url }}" type="video/mp4">
+  <video class="w-100 rounded" controls playsinline preload="metadata" aria-label="Simulated xArm7 assembly and detector-guided alignment with two fixed FAT units" poster="{{ '/assets/img/robot-optics-fixed-fat.jpg' | relative_url }}">
+    <source src="{{ '/assets/video/xarm7-fixed-fat-michelson.mp4' | relative_url }}" type="video/mp4">
   </video>
-  <figcaption class="caption">November 18, 2026 · 53 seconds at 5× speed · <a href="{{ '/assets/video/xarm7-michelson.mp4' | relative_url }}">Open MP4</a></figcaption>
+  <figcaption class="caption">November 29, 2026 · 37.6 seconds · Assembly at 5× speed, alignment at 1× speed</figcaption>
 </figure>
 
-Starting with an empty work area, the arm places five components and picks up a fine alignment tool (FAT) modeled from its STEP design. A camera on the tool locates an ArUco marker on the mirror mount. The tool turns two adjusters through contact, using simulated detector readings to guide each correction. After the arm returns the tool, a final measurement checks whether the alignment holds.
+The replay follows the run from an empty work area through all five placements and the final detector measurement. It shows the overhead ArUco detections, wrist RGB-D view, splitter close-up, and detector feedback during alignment.
 
-| November 18 simulation | Result |
+## Closed-loop mirror alignment
+
+The layout uses two AMM-1B mirror assemblies with integrated FAT motors and an MBS1455-A cube splitter mounted on a PR-1S base, PH-75A holder, and OP-75 rod. The optical model uses an ideal 50:50 splitter power ratio and a simulated source wavelength of 632.8 nm.
+
+Each FAT drives two angular axes. The controller estimates spot centering and relative fringe slope from simulated detector images. In the recorded run, two capture moves and four axis probes preceded two feedback corrections. An eight-phase detector scan measures fringe visibility before and after alignment.
+
+| November 29 simulation | Result |
 | --- | --- |
-| Components placed | 5 of 5, maximum planar error 1.345 mm |
-| Mirror adjustments | 12, with zero unintended contacts recorded |
-| Tool return position error | 1.347 mm |
-| Fringe visibility after tool return | 99.9959% on a 512 × 512 grid and 99.9958% on a 1024 × 1024 grid |
+| Components placed | 5 of 5, maximum planar error 0.83 mm |
+| Unintended contacts | 0 |
+| Fringe visibility after assembly | 0.00016% |
+| Fringe visibility after the first feedback correction | 98.22% |
+| Final fringe visibility | 100% on both 768 × 768 and 1024 × 1024 grids, at the model's reporting ceiling |
 
-These measurements come from one simulated trajectory. Hardware accuracy still requires calibration and physical testing. The [project repository](https://github.com/AIDROL/robot-arm-control) includes the replay and workflow. The full November 18 trajectory is archived locally.
+{% include figure.liquid path="assets/img/robot-optics-fixed-fat-phase-scan.png" alt="Simulated detector images and phase scans before and after fixed FAT alignment" zoomable=true caption="Recorded detector measurements before and after closed-loop alignment." %}
 
-## Perception and Manipulation
+These results come from one simulated run. The physical system still requires camera calibration, motor characterization, and detector validation. [Workflow, replay commands, and acceptance checks](https://github.com/AIDROL/robot-arm-control#run-and-replay-the-latest-workflow)
 
-- **Cartesian control:** online Jacobian-based motion control for approach, grasp, lift, transport, placement, release, and retreat, rather than replaying a precomputed joint trajectory.
-- **Image-derived localization:** ArUco detection in global camera images, wrist RGB-D refinement before grasping, and side-camera observations for tool alignment. Separate camera views expose detection overlays and depth observations for inspection.
-- **Contact-aware handling:** STL-based optical housings with grasp recesses and compound collision geometry; frictional gripper contacts, support-settling checks, and placement-error diagnostics.
-- **Cross-engine implementation:** shared geometry, perception, and optics interfaces with separate MuJoCo and Isaac backends. Isaac uses native PhysX motion, contacts, and camera rendering; independent forward-kinematics checks validate the recorded robot state.
+## Perception and manipulation
 
-## Contact-Based Optical Alignment
+- **Image-derived localization.** The overhead camera detects ArUco markers, and the wrist RGB-D camera refines the grasp pose.
+- **Cartesian control.** The robot uses online Jacobian-based control for approach, grasp, transport, placement, and retreat.
+- **Contact-aware handling.** The Isaac backend uses native PhysX contacts, frictional grasps, support-settling checks, and placement-error diagnostics. The MuJoCo backend shares geometry, perception, and optics interfaces.
 
-After assembling five components, the arm grasps a FAT with two motorized hex drivers. The drivers engage the adjustable mirror's knobs; finite-torque actuation changes the mirror orientation through simulated contact. Image-based optical measurements guide bounded adjustments, while insertion-depth and radial-offset checks monitor tool engagement.
+## Earlier mobile FAT experiments
 
-LightPipes evaluates the optical planes at their achieved poses. The verification uses an eight-phase reference scan and 16-bit detector images, followed by a new measurement after tool withdrawal and return. This distinguishes alignment while the tool is engaged from alignment retained after release.
-
-## Earlier simulation results
-
-The archived **November 3, 2026** full run starts from an empty experiment area and completes assembly, contact adjustment, tool return, and independent audit.
-
-| Measure | Recorded result |
-| --- | --- |
-| Five-component XY placement errors | 0.750-3.458 mm |
-| Relative optical tilt at alignment acceptance | 2.526 &micro;rad |
-| Tool-return position error | 3.761 mm |
-| Fresh phase-scan visibility after tool return | Above the 95% acceptance threshold on both 512 and 1024 grids |
-| Recorded unintended contacts | 0 |
-
-{% include figure.liquid path="assets/img/robot-optics-verification.png" alt="Simulated detector images, phase-scan visibility, and optical power before adjustment and after tool return" zoomable=true caption="Archived Isaac / PhysX and LightPipes verification: detector images, feedback progression, and a fresh phase scan after tool return." %}
-
-These results describe **one fixed-layout simulation**, not a cross-layout success rate or hardware accuracy. The cameras and coherent optical model are idealized; tool mechanics and transmission parameters are provisional. Placement uses a downward attraction proxy during release and ideal base holding at the achieved pose. Visibility values near 100% are physically clipped after fitting quantized images and do not imply perfect real-world alignment.
-
-[November 3 validation report](https://github.com/AIDROL/robot-arm-control/blob/main/docs/isaac-michelson-validation-2026-11-03.md) · [Camera and optics viewer](https://github.com/AIDROL/robot-arm-control/blob/main/docs/isaac-camera-optics-view.md)
+The earlier workflow used a tool the arm picked up to engage and turn a mirror mount's adjusters. [November 18 replay]({{ '/assets/video/xarm7-michelson.mp4' | relative_url }}) · [November 3 validation report](https://github.com/AIDROL/robot-arm-control/blob/main/docs/isaac-michelson-validation-2026-11-03.md)
