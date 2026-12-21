@@ -4,8 +4,8 @@ title: Vision-Guided Robotic Assembly and Optical Alignment
 description: An xArm7 places optical components for a Michelson interferometer in simulation and on a physical optical table.
 img: assets/img/robot-optics-card.jpg
 img_alt: Side-by-side views of the simulated xArm7 and the physical arm placing optical mounts
-demo_url: /projects/robot-optics/#assembly-replay
-demo_label: Simulation
+demo_url: /projects/robot-optics/#sim-to-real
+demo_label: 30 s demo
 code_url: https://github.com/AIDROL/robot-arm-control/
 experience_role: Robot-Arm Simulation & Control, AIDROL
 experience_period: 2026 - Present
@@ -14,9 +14,33 @@ category: research
 ---
 
 <figure id="sim-to-real" style="scroll-margin-top: 5rem">
-  <img class="w-100 rounded" width="1080" height="720" style="height: auto" src="{{ '/assets/img/robot-optics-card.jpg' | relative_url }}" alt="An xArm7 places a beam splitter in Isaac Sim on the left and moves a marked optical mount on the bench on the right.">
-  <figcaption class="caption">Component placement in Isaac Sim (left) and on the optical table (right). The two runs use different placement orders.</figcaption>
+  <div class="project-demo" style="width: 100%; margin-bottom: .5rem">
+    <a class="d-block position-relative" href="https://youtu.be/-IlfDgeP8Co" aria-label="Play the 30-second xArm7 assembly demo on YouTube">
+      <img src="{{ '/assets/img/robot-optics-sim-to-real.jpg' | relative_url }}" alt="" width="1280" height="720" class="w-100 h-auto d-block">
+      <svg aria-hidden="true" viewBox="0 0 80 56" width="72" height="50" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%)">
+        <rect width="80" height="56" rx="14" fill="#e00012"/>
+        <path d="M33 15 L55 28 L33 41 Z" fill="white"/>
+      </svg>
+    </a>
+    <template>
+      <iframe title="xArm7 placing Michelson interferometer components in simulation and on the optical table"
+        src="https://www.youtube-nocookie.com/embed/-IlfDgeP8Co?autoplay=1&amp;playsinline=1&amp;rel=0"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </template>
+  </div>
+  <figcaption class="caption"><a href="https://youtu.be/-IlfDgeP8Co">Watch on YouTube</a> · 30 seconds · Isaac Sim at 5× (left) and hardware at 2× (right). The labels follow the simulation. The physical arm places components in a different order.</figcaption>
 </figure>
+<script>
+  document.querySelector('#sim-to-real .project-demo a').addEventListener('click', function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const player = this.parentElement;
+    const frame = player.querySelector('template').content.querySelector('iframe').cloneNode(true);
+    event.preventDefault();
+    player.replaceChildren(frame);
+    frame.focus();
+  });
+</script>
 
 In this AIDROL project, I transferred the pick-and-place task from simulation to the optical table. The arm grasps each mount, moves it into position and releases it. The alignment results below come from simulation.
 
