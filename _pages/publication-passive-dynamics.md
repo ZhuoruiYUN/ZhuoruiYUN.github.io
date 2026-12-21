@@ -1,11 +1,15 @@
 ---
 layout: page
-title: "Learning to Exploit Passive Dynamics for Target Hopping"
+title: "Learning to Exploit Passive Dynamics for Energy-Efficient Target Hopping of a Spring-Legged Quadcopter"
 permalink: /publications/passive-dynamics/
-description: Sim-to-real PPO control and hardware evaluation of a spring-legged quadcopter.
+description: Accepted for publication in IEEE Robotics and Automation Letters (RA-L) on December 14, 2026.
 ---
 
-This paper presents the **sim-to-real control stack** for a spring-legged quadcopter, with a focus on measured hardware performance rather than simulation-only reward analysis. It compares a direct reinforcement-learning controller against a tuned PID-based control stack on the same physical platform.
+Ruigang Chen, Qi Zhang, Zhicheng Zhong, **Zhuorui Yun**, Yizhar Or, and Mingyi Liu
+
+[arXiv preprint](https://arxiv.org/abs/2609.15447) · [Quadhopper project and hardware demos]({{ "/projects/quadhopper/" | relative_url }})
+
+Can a quadcopter use the rebound of its spring leg to reach a target height with less motor thrust? We tested a learned controller and a tuned PID controller on the same quadcopter, measuring electrical power, thrust, and landing positions across repeated hops.
 
 ## Method
 

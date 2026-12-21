@@ -14,6 +14,8 @@ category: research
 
 Quadhopper is a sim-to-real reinforcement learning project on agile, energy-efficient hopping with a monopedal quadcopter. The work combines Isaac Lab training, dynamics-aware modeling, embedded deployment, and motion-capture validation.
 
+Our [paper on energy-efficient target hopping]({{ "/publications/passive-dynamics/" | relative_url }}) was accepted for publication in *IEEE Robotics and Automation Letters* (RA-L) on December 14, 2026.
+
 ## Contributions
 
 - Trained a direct estimated-state-to-motor PPO policy with 4,096 parallel environments, 37-dimensional observations, and 100 Hz four-motor control.      

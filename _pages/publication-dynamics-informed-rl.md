@@ -19,4 +19,4 @@ In MuJoCo, the PPO policy maintained repeated hopping while tracking commanded f
 
 ## Scope
 
-This publication focuses on the reward-design and simulation analysis underpinning the project. The companion RA-L manuscript reports the later Isaac Lab training and hardware deployment results.
+This preprint focuses on reward design and simulation. The [companion paper accepted by IEEE RA-L]({{ "/publications/passive-dynamics/" | relative_url }}) reports the Isaac Lab training and hardware experiments.
