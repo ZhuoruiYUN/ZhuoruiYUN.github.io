@@ -1,10 +1,11 @@
 ---
 layout: page
 title: Vision-Guided Robotic Assembly and Optical Alignment
-description: An xArm7 assembles a Michelson interferometer, then two fixed fine alignment tools tune its mirrors using detector feedback in simulation.
-img: assets/img/robot-optics-fixed-fat.jpg
-img_alt: Isaac Sim replay of the assembled Michelson interferometer and its detector feedback
+description: An xArm7 places optical components for a Michelson interferometer in simulation and on a physical optical table.
+img: assets/img/robot-optics-card.jpg
+img_alt: Side-by-side views of the simulated xArm7 and the physical arm placing optical mounts
 demo_url: /projects/robot-optics/#assembly-replay
+demo_label: Simulation
 code_url: https://github.com/AIDROL/robot-arm-control/
 experience_role: Robot-Arm Simulation & Control, AIDROL
 experience_period: 2026 - Present
@@ -12,18 +13,23 @@ importance: 2
 category: research
 ---
 
-In this AIDROL project, an xArm7 builds a Michelson interferometer from five optical components. After the arm parks, a fixed fine alignment tool (FAT) on each mirror mount adjusts the mirror's yaw and pitch using simulated detector feedback. The project uses MuJoCo for manipulation experiments and Isaac Sim 5.1 for the full assembly and alignment run below.
+<figure id="sim-to-real" style="scroll-margin-top: 5rem">
+  <img class="w-100 rounded" width="1080" height="720" style="height: auto" src="{{ '/assets/img/robot-optics-card.jpg' | relative_url }}" alt="An xArm7 places a beam splitter in Isaac Sim on the left and moves a marked optical mount on the bench on the right.">
+  <figcaption class="caption">Component placement in Isaac Sim (left) and on the optical table (right). The two runs use different placement orders.</figcaption>
+</figure>
 
-<h2 id="assembly-replay">Assembly and alignment replay</h2>
+In this AIDROL project, I transferred the pick-and-place task from simulation to the optical table. The arm grasps each mount, moves it into position and releases it. The alignment results below come from simulation.
+
+<h2 id="assembly-replay">Assembly and mirror alignment in simulation</h2>
 
 <figure>
-  <video class="w-100 rounded" controls playsinline preload="metadata" aria-label="Simulated xArm7 assembly and detector-guided alignment with two fixed FAT units" poster="{{ '/assets/img/robot-optics-fixed-fat.jpg' | relative_url }}">
+  <video class="w-100 rounded" style="aspect-ratio: 16/9" controls playsinline preload="none" aria-label="Simulated xArm7 assembly and detector-guided alignment with two fixed FAT units" poster="{{ '/assets/img/robot-optics-fixed-fat.jpg' | relative_url }}">
     <source src="{{ '/assets/video/xarm7-fixed-fat-michelson.mp4' | relative_url }}" type="video/mp4">
   </video>
   <figcaption class="caption">November 29, 2026 · 37.6 seconds · Assembly at 5× speed, alignment at 1× speed</figcaption>
 </figure>
 
-The replay follows the run from an empty work area through all five placements and the final detector measurement. It shows the overhead ArUco detections, wrist RGB-D view, splitter close-up, and detector feedback during alignment.
+In Isaac Sim 5.1, the xArm7 places two lenses, a pinhole, a beam splitter and a mirror. Once the arm parks, a fixed fine alignment tool (FAT) on each mirror mount adjusts yaw and pitch using simulated detector feedback. The replay includes overhead ArUco detections, the wrist RGB-D view and a close-up of the beam splitter.
 
 ## Closed-loop mirror alignment
 
@@ -41,7 +47,7 @@ Each FAT drives two angular axes. The controller estimates spot centering and re
 
 {% include figure.liquid path="assets/img/robot-optics-fixed-fat-phase-scan.png" alt="Simulated detector images and phase scans before and after fixed FAT alignment" zoomable=true caption="Recorded detector measurements before and after closed-loop alignment." %}
 
-These results come from one simulated run. The physical system still requires camera calibration, motor characterization, and detector validation. [Workflow, replay commands, and acceptance checks](https://github.com/AIDROL/robot-arm-control#run-and-replay-the-latest-workflow)
+These measurements describe one simulated run. Physical placement accuracy and fringe visibility require separate measurements on the optical table. [Workflow, replay commands, and acceptance checks](https://github.com/AIDROL/robot-arm-control#run-and-replay-the-latest-workflow)
 
 ## Perception and manipulation
 
